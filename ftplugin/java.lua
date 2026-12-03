@@ -29,8 +29,13 @@ if test_jars ~= '' then
         ['com.microsoft.java.test.runner-jar-with-dependencies.jar'] = true,
         ['jacocoagent.jar'] = true,
     }
+    -- jacoco/asm are runner-side dependencies; jdtls already ships ASM, and loading these as
+    -- extension bundles makes jdtls fail to load *every* bundle (no debug/test, broken index).
+    local function skip(fname)
+        return excluded[fname] or fname:match('^org%.jacoco') or fname:match('^org%.objectweb%.asm')
+    end
     for _, jar in ipairs(vim.split(test_jars, '\n')) do
-        if not excluded[vim.fn.fnamemodify(jar, ':t')] then
+        if not skip(vim.fn.fnamemodify(jar, ':t')) then
             table.insert(bundles, jar)
         end
     end
@@ -74,6 +79,9 @@ local config = {
     },
 
     on_attach = function(client, bufnr)
+        -- Colors come from treesitter (instant). jdtls semantic tokens only arrive after indexing
+        -- (seconds on a big project) and repaint the buffer late, so don't use them.
+        client.server_capabilities.semanticTokensProvider = nil
         local jdtls = require('jdtls')
         jdtls.setup_dap({ hotcodereplace = 'auto' })
         -- Per-project env: if <root>/.env.local exists, its KEY=VALUE lines are

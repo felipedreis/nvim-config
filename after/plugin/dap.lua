@@ -2,6 +2,18 @@ local ok, dap = pcall(require, 'dap')
 if not ok then return end
 local dapui = require('dapui')
 
+-- nvim-dap-ui still calls vim.str_utfindex(s) with the pre-0.11 signature, which Neovim 0.12
+-- removed (it now tries to load the deleted vim.deprecated.health). Shim the one-arg form.
+do
+    local orig = vim.str_utfindex
+    vim.str_utfindex = function(s, encoding, ...)
+        if encoding == nil then
+            return orig(s, 'utf-32')
+        end
+        return orig(s, encoding, ...)
+    end
+end
+
 -- Layout 1: variables sidebar. Layout 2: bottom output tray (not used for the Gradle
 -- session, whose own terminal split is the log view).
 dapui.setup({
