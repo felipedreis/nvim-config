@@ -19,7 +19,7 @@ require("nvim-tree").setup({
   },
 })
 
-vim.keymap.set("n", "<leader>t", "<cmd>NvimTreeToggle<CR>", { desc = "Toggle file tree" })
+vim.keymap.set("n", "<leader>t", "<cmd>NvimTreeToggle<CR>", { desc = "Tree: toggle file tree" })
 
 -- Focus the tree; if already in the tree, jump back to the previous window
 vim.keymap.set("n", "<leader>e", function()
@@ -28,4 +28,4 @@ vim.keymap.set("n", "<leader>e", function()
   else
     vim.cmd("NvimTreeFocus")
   end
-end, { desc = "Focus file tree / return to editor" })
+end, { desc = "Tree: focus file tree / return to editor" })

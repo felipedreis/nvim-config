@@ -65,6 +65,7 @@ Leader key: `<Space>`
 | `<leader>vrn` | LSP: rename symbol |
 | `<C-F>` | Launch `tmux-sessionizer` (external script) |
 | `<leader>s` | Find & replace word under cursor (project-wide) |
+| `<leader>vk` / `:Keymaps` | Floating cheat sheet of all my keymaps (`lua/felipe/keymaps.lua`; buffer-local ones appear for the current buffer) |
 | `<leader>y` / `<leader>Y` | Yank to system clipboard |
 | `<leader>c` / `o` / `i` / `x` | Debug: continue (or start) / step over / into / out (`x` is buffer-local in Java and Go) |
 | `<leader>b` / `B` | Debug: toggle / conditional breakpoint |
