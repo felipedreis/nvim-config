@@ -19,23 +19,7 @@ return require('packer').startup(function(use)
     "nvim-tree/nvim-tree.lua",
     requires = "nvim-tree/nvim-web-devicons",
     wants = "nvim-web-devicons",
-    config = function() 
-	  local config = {
-	    sort = {
-	      sorter = "case_sensitive",
-	    },
-	    view = {
-	      width = 30,
-	    },
-	    renderer = {
-	      group_empty = true,
-	    },
-	    filters = {
-	      dotfiles = true,
-	    },
-	  }
-      require("nvim-tree").setup(config)
-    end
+    -- setup lives in after/plugin/nvim-tree.lua (packer config blocks need :PackerCompile)
   }
 
   use("theprimeagen/harpoon")
@@ -67,6 +51,16 @@ return require('packer').startup(function(use)
 	  }
   }
   use 'mfussenegger/nvim-jdtls'
+
+  -- Debugging (DAP)
+  use {
+    'mfussenegger/nvim-dap',
+    requires = {
+      'rcarriga/nvim-dap-ui',
+      'nvim-neotest/nvim-nio',
+      'leoluz/nvim-dap-go',
+    },
+  }
     use {
         'ThePrimeagen/refactoring.nvim',
         requires = {
